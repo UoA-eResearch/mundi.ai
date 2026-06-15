@@ -140,6 +140,7 @@ export interface SanitizedToolResponse {
 export interface SanitizedMessage {
   role: string;
   content?: string;
+  reasoning?: string;
   has_tool_calls: boolean;
   tool_calls?: SanitizedToolCall[];
   map_id?: string; // Associates the message with a specific map version

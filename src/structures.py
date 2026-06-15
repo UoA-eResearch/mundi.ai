@@ -114,6 +114,7 @@ def async_conn(span_name: Optional[str] = None):
 class SanitizedMessage(BaseModel):
     role: str
     content: Optional[str] = None
+    reasoning: Optional[str] = None
     has_tool_calls: bool
     tool_calls: list[SanitizedToolCall]
     map_id: str
@@ -151,6 +152,7 @@ def convert_mundi_message_to_sanitized(
     return SanitizedMessage(
         role=role,
         content=cc_message.message_json["content"] if role != "tool" else None,
+        reasoning=cc_message.message_json.get("reasoning") if role == "assistant" else None,
         has_tool_calls=bool(cc_message.message_json.get("tool_calls")),
         tool_calls=tool_calls,
         map_id=cc_message.map_id,

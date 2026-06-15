@@ -97,12 +97,26 @@ function MessageItem({
     pending: 'hover:text-gray-100',
   };
 
+  const [isReasoningExpanded, setIsReasoningExpanded] = useState(false);
+
+  const showChatStyle = message.role === 'user' || message.role === 'assistant';
+  const chatAlignment = message.role === 'user' ? 'text-right ml-auto' : 'text-left';
+  const chatStyle = `rounded bg-gray-700 ${chatAlignment} py-0.5 px-2 max-w-3/4`;
+
   return (
     <>
       <div
         key={msgIndex}
-        className={`text-halfway-sm-xs ${message.role === 'user' ? 'rounded bg-gray-700 text-right py-0.5 px-2 max-w-3/4 ml-auto' : ''}`}
+        className={`text-halfway-sm-xs ${showChatStyle ? chatStyle : ''}`}
       >
+        {message.role === 'assistant' && (
+          <div className="reasoning">
+            <button className="text-gray-400 hover:text-gray-300 cursor-pointer pb-1" aria-expanded="false" onClick={() => setIsReasoningExpanded(!isReasoningExpanded)}>
+              {isReasoningExpanded ? 'Hide Thinking' : 'Show Thinking'}
+            </button>
+            {isReasoningExpanded && <p className='text-gray-300 pl-1 pb-2'>{message.reasoning}</p>}
+          </div>
+        )}
         <div className="flex-1 min-w-0 text-white [&_img]:border [&_img]:border-[#aaa] [&_img]:rounded-md [&_img]:my-2 [&_img]:block [&_img]:mx-auto [&_img]:max-w-[360px] [&_img]:h-auto [&_pre]:max-w-80 [&_pre]:overflow-x-scroll [&_pre]:my-4 [&_pre]:bg-gray-900 [&_pre]:border-gray-500 [&_pre]:border [&_pre]:rounded">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
         </div>

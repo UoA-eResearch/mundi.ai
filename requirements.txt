@@ -126,7 +126,7 @@ pytest-metadata==3.1.1
 pytest-xdist==3.8.0
 python-dateutil==2.8.2
 python-dotenv==1.1.0
-python-multipart==0.0.20
+python-multipart==0.0.31
 pythran==0.11.0
 pytz==2022.7.1
 pyyaml==6.0

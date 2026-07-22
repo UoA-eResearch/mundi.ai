@@ -98,7 +98,7 @@ owslib==0.27.2
 packaging==23.0
 pbr==5.10.0
 phonenumbers==8.13.55
-pillow==9.4.0
+pillow==12.3.0
 pkce==1.0.3
 pluggy==1.6.0
 ply==3.11

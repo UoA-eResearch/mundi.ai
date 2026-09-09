@@ -40,7 +40,7 @@
     "cmdk": "^1.1.1",
     "legend-symbol-ts": "github:brendanashworth/legend-symbol#4f0b923",
     "lucide-react": "^0.503.0",
-    "maplibre-gl": "^5.4.0",
+    "maplibre-gl": "^6.4.1",
     "mermaid": "^11.6.0",
     "next-themes": "^0.4.6",
     "openai": "^4.100.0",
